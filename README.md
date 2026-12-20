@@ -6,7 +6,7 @@ The project includes:
 - A Large Language Model (LLM)-based motion generation module  
 - A Motion Database (Motion_DB) for maintaining edit history  
 - FacialMotion, a blendshape-based animation engine  
-- Integration with **ICT-FaceKit** (included as a Git submodule) for 3D mesh decoding and rendering  
+- Integration with **ICT-FaceKit** for 3D mesh decoding and rendering  
  
 ---
 
@@ -31,7 +31,6 @@ The project includes:
 
 # Installation
 
-This repository uses **Git submodules** (e.g., ICT-FaceKit).  
 Follow the steps below to properly install and configure the project.
 
 
@@ -55,12 +54,9 @@ cd <YOUR_REPO_NAME>
 ```
 
 
-## 2. Initialize Submodules
-Submodules are not automatically pulled during a standard clone. Run:
-```bash
-git submodule update --init --recursive
-```
-If skipped, folders such as ICT-FaceKit/ may appear empty.
+## 2. Check ICT-FaceKit availability
+
+Mesh decoding and rendering depend on [ICT-FaceKit](https://github.com/ICT-VGL/ICT-FaceKit). This checkout has no submodule entry for it, so `git submodule update` cannot download it. Obtain the toolkit separately before using those features.
 
 ---
 

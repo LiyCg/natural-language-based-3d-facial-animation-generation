@@ -35,7 +35,20 @@ This repository uses **Git submodules** (e.g., ICT-FaceKit).
 Follow the steps below to properly install and configure the project.
 
 
-## 0. Install Dependencies
+## 1. Clone the Repository
+```bash
+git clone --recursive https://github.com/LiyCg/natural-language-based-3d-facial-animation-generation.git
+cd natural-language-based-3d-facial-animation-generation
+```
+
+## 2. Initialize Submodules
+Submodules are not automatically pulled during a standard clone. Run:
+```bash
+git submodule update --init --recursive
+```
+If skipped, folders such as ICT-FaceKit/ may appear empty.
+
+## 3. Install Dependencies
 Using pip:
 ```bash
 pip install -r requirements.txt
@@ -47,20 +60,6 @@ conda env create -f environment.yml
 conda activate <env_name>
 ```
 
-
-## 1. Clone the Repository
-```bash
-git clone https://github.com/<YOUR_USERNAME>/<YOUR_REPO_NAME>.git
-cd <YOUR_REPO_NAME>
-```
-
-
-## 2. Initialize Submodules
-Submodules are not automatically pulled during a standard clone. Run:
-```bash
-git submodule update --init --recursive
-```
-If skipped, folders such as ICT-FaceKit/ may appear empty.
 
 ---
 

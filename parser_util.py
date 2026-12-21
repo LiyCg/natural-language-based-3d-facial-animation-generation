@@ -5,6 +5,18 @@
 from argparse import ArgumentParser
 import argparse
 
+
+def _parse_bool(value):
+    """Parse explicit CLI booleans without treating the string False as true."""
+    if isinstance(value, bool):
+        return value
+    value = value.strip().lower()
+    if value in ("true", "1", "yes", "y", "on"):
+        return True
+    if value in ("false", "0", "no", "n", "off"):
+        return False
+    raise argparse.ArgumentTypeError("Expected a boolean value (true/false).")
+
 def get_args_per_group_name(parser, args, group_name):
     for group in parser._action_groups:
         if group.title == group_name:
@@ -17,10 +29,10 @@ def get_args_per_group_name(parser, args, group_name):
 def add_common_options(parser):
     group = parser.add_argument_group('common')
     group.add_argument("--device", default=1, type=int, help="Device id to use. 0: cpu, 1 ~ : gpu")
-    group.add_argument("--cuda", default=True, type=bool, help="Use cuda device, otherwise use CPU.")
+    group.add_argument("--cuda", default=True, type=_parse_bool, help="Use cuda device, otherwise use CPU.")
     group.add_argument("--seed", default=10, type=int, help="For fixing random seed.")
     group.add_argument("--batch_size", default=1, type=int, help="Batch size during training.")
-    group.add_argument("--wandb", type=bool, default=True, help="Use wandb to log training process")
+    group.add_argument("--wandb", type=_parse_bool, default=True, help="Use wandb to log training process")
     group.add_argument("--weight_decay", default=0.0, type=float, help="Optimizer weight decay.")
     group.add_argument("-w", "--num_workers", type=int, default=16, help="dataloader worker size")
     group.add_argument("--sr", type=int, default = '16000', help="audio sample rate")

@@ -1,4 +1,5 @@
 import sys
+from copy import deepcopy
 if __name__ != "main":
     sys.path.append("/source/inyup/IEFA/src/FaceMEO/llm/")
 from motion import FacialMotion
@@ -30,7 +31,7 @@ class Motion_DB:
             raise ValueError(f"[Motion_DB] Motion '{motion_name}' not found.")
         
         if return_dict:
-            return motion_info
+            return deepcopy(motion_info)
         else:
             return FacialMotion(motion_info)
 
@@ -48,7 +49,7 @@ class Motion_DB:
 
         print(f"[Motion_DB] Undo: loading keyframes from '{prev_motion_name}', but preserving history.")
 
-        return motion_info
+        return deepcopy(motion_info)
 
 
     def revert_to_motion(self, motion_name: str):
@@ -63,7 +64,7 @@ class Motion_DB:
         motion_info = self.motion_database.get(motion_name)
         print(f"[Motion_DB] Reverted to snapshot '{motion_name}' without trimming history.")
         
-        return motion_info
+        return deepcopy(motion_info)
     
     
     def get_latest_motion_name(self):
